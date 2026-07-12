@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "markdown-link-checker"
+version = "0.1.0"
+authors = [
+  { name="Lydia Pedersen", email="lydiaclaire.x@gmail.com" },
+]
+description = "A fast, resilient checker for markdown links with robust external validation."
+readme = "README.md"
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "requests",
+    "beautifulsoup4",
+    "markdown",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]
+
+[project.scripts]
+markdown-link-checker = "markdown_link_checker.cli:main"
+
+[project.urls]
+"Homepage" = "https://github.com/Lyd1aCla1r3/markdown-link-checker"
+"Bug Tracker" = "https://github.com/Lyd1aCla1r3/markdown-link-checker/issues"
