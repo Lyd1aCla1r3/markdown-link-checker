@@ -31,3 +31,38 @@ This tool utilizes an Abstract Syntax Tree (AST) parser to intrinsically underst
    ```
 
 4. **Observe the output.** The terminal will clearly show that the AST parser correctly ignored the fake URLs in the code blocks and accurately identified the single genuine broken link.
+
+## Expected Output
+
+When you run the demonstration script, you should see the following output in your terminal:
+
+```
+======================================================
+ Running Markdown Link Checker - Edge Case Demo       
+======================================================
+
+Auditing file: edge_cases.md
+
+Checking: edge_cases.md
+Audit Summary: 4 links checked.
+Healthy: 3 | Broken: 1
+----------------------------------------
+
+❌ BROKEN LINKS:
+[Line 26] LINK: legacy_provisioning.md -> File not found
+
+✅ HEALTHY LINKS:
+[Line 6] LINK: supplemental.md -> OK
+[Line 7] LINK: https://docs.python.org/3/ -> HTTP 200
+[Line 22] LINK: mailto:support@internal-domain.invalid -> OK
+
+======================================================
+ Demonstration Summary                                
+======================================================
+Notice how the tool:
+1. Correctly identified the local relative file 'supplemental.md'.
+2. Successfully verified the public Python documentation URL.
+3. Ignored the fake URLs inside the API code blocks and inline code.
+4. Accurately targeted the single genuinely broken link ('legacy_provisioning.md').
+======================================================
+```
